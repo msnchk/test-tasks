@@ -16,10 +16,10 @@ import java.util.List;
 
 public class ApiTest {
     private static final String BASE_URL = PropertyProvider.getProperty("weather.api.base.url");
-    private final String latitude = PropertyProvider.getProperty("weather.spb.latitude");
-    private final String longitude = PropertyProvider.getProperty("weather.spb.longitude");
-    private final String token = PropertyProvider.getProperty("weather.api.token");
-    private final static String dateTime = DateTimeHelper.getCurrentDateTime();
+    private static final String LATITUDE = PropertyProvider.getProperty("weather.spb.latitude");
+    private static final String LONGITUDE = PropertyProvider.getProperty("weather.spb.longitude");
+    private static final String TOKEN = PropertyProvider.getProperty("weather.api.token");
+    private String dateTime = DateTimeHelper.getCurrentDateTime();
 
     @BeforeMethod
     public void setUp() {
@@ -29,10 +29,10 @@ public class ApiTest {
     @Test
     public void shouldSuccessfullyGetCurrentHourForecastByCoordinates() {
         List<WeatherResponse> responses = RestAssured.given()
-                .param(WeatherRequestParams.LAT, latitude)
-                .param(WeatherRequestParams.LON, longitude)
+                .param(WeatherRequestParams.LAT, LATITUDE)
+                .param(WeatherRequestParams.LON, LONGITUDE)
                 .param(WeatherRequestParams.DATE, dateTime)
-                .param(WeatherRequestParams.TOKEN, token)
+                .param(WeatherRequestParams.TOKEN, TOKEN)
                 .when()
                 .get()
                 .then()
