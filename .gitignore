@@ -10,3 +10,4 @@
 ### Maven ###
 target/
 .mvn
+build/

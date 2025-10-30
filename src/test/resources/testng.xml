@@ -3,6 +3,7 @@
     <test name="ApiTest">
         <classes>
             <class name="api.tests.ApiTest"></class>
+            <class name="ui.tests.UiTest"></class>
         </classes>
     </test>
 </suite>
