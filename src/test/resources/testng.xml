@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="ApiAndUiTests" verbose="1" parallel="false">
+    <test name="ApiTest">
+        <classes>
+            <class name="api.tests.ApiTest"></class>
+            <class name="ui.tests.UiTest"></class>
+        </classes>
+    </test>
+</suite>
